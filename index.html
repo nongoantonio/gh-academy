@@ -7,21 +7,79 @@
   <link rel="icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="script.js"></script>
 </head>
 <body>
-  <header class="topo">
-    <img src="assets/logo.png" alt="Logótipo Gideão Hernández" width="140" height="140">
-    <div>
-      <h1>Inscrição de alunos</h1>
-      <p>Formação em tecnologia e design com Gideão Hernández.</p>
-    </div>
-  </header>
+  <div class="pagina">
 
-  <div class="layout">
+    <aside class="painel" aria-label="Sobre o projeto">
+      <div class="marca">
+        <img src="assets/logo.png" alt="Logótipo Gideão Hernández" width="112" height="112">
+        <h1>Aprende a programar. Inscreve-te hoje.</h1>
+        <p>Formação em tecnologia e design com Gideão Hernández.</p>
+      </div>
+
+      <section class="conceitos" aria-labelledby="titulo-conceitos">
+        <h2 id="titulo-conceitos">JavaScript moderno neste projeto</h2>
+        <p class="intro">Cada conceito é usado de verdade no código. Abre o <code>script.js</code> e procura por ele.</p>
+
+        <details>
+          <summary>Módulos ES</summary>
+          <p>Dividir o código em ficheiros que exportam e importam funções.</p>
+          <pre><code>import { validar } from "./js/validators.js";</code></pre>
+        </details>
+        <details>
+          <summary>Desestruturação, rest e spread</summary>
+          <p>Tirar valores de objetos e juntar objetos sem os alterar.</p>
+          <pre><code>const { nome, ...resto } = dados;
+const aluno = { id, ...resto };</code></pre>
+        </details>
+        <details>
+          <summary>Optional chaining e nullish</summary>
+          <p><code>?.</code> evita erros em valores que não existem. <code>??</code> só usa o valor por defeito se for <code>null</code> ou <code>undefined</code>.</p>
+          <pre><code>const info = dados.info?.trim() || "—";
+JSON.parse(texto) ?? [];</code></pre>
+        </details>
+        <details>
+          <summary>FormData e Object.fromEntries</summary>
+          <p>Ler todo o formulário de uma vez e transformar em objeto.</p>
+          <pre><code>const dados = Object.fromEntries(new FormData(form));</code></pre>
+        </details>
+        <details>
+          <summary>async / await</summary>
+          <p>Esperar por operações demoradas sem bloquear a página.</p>
+          <pre><code>await esperar(600);
+repo.add(aluno);</code></pre>
+        </details>
+        <details>
+          <summary>Métodos novos de arrays e objetos</summary>
+          <p><code>.at()</code>, <code>.toSorted()</code> (não altera o original) e <code>Object.groupBy()</code>.</p>
+          <pre><code>const ultimo = lista.at(-1);
+const porCurso = Object.groupBy(alunos, a => a.curso);</code></pre>
+        </details>
+        <details>
+          <summary>Classes com campos privados</summary>
+          <p>O <code>#</code> torna o campo acessível só dentro da classe.</p>
+          <pre><code>class Repositorio {
+  #chave;
+  constructor(chave) { this.#chave = chave; }
+}</code></pre>
+        </details>
+        <details>
+          <summary>APIs do navegador</summary>
+          <p>IDs únicos, datas em português e janelas de diálogo nativas.</p>
+          <pre><code>crypto.randomUUID();
+new Intl.DateTimeFormat("pt-AO");
+dialogo.showModal();</code></pre>
+        </details>
+      </section>
+    </aside>
+
     <main>
+      <h2 class="titulo-form">Dados do aluno</h2>
+
       <form id="form" novalidate>
         <div class="campo">
           <label for="nome">Nome completo</label>
@@ -79,65 +137,10 @@
         <ul id="resumo" class="resumo"></ul>
         <ul id="lista" class="lista"></ul>
       </section>
+
+      <footer>© Gideão Hernández</footer>
     </main>
-
-    <aside aria-labelledby="titulo-conceitos">
-      <h2 id="titulo-conceitos">JavaScript moderno neste projeto</h2>
-      <p class="intro">Cada conceito abaixo é usado de verdade no código. Abre o <code>script.js</code> e procura por ele.</p>
-
-      <details open>
-        <summary>Módulos ES</summary>
-        <p>Dividir o código em ficheiros que exportam e importam funções.</p>
-        <pre><code>import { validar } from "./js/validators.js";</code></pre>
-      </details>
-      <details>
-        <summary>Desestruturação, rest e spread</summary>
-        <p>Tirar valores de objetos e juntar objetos sem os alterar.</p>
-        <pre><code>const { nome, ...resto } = dados;
-const aluno = { id, ...resto };</code></pre>
-      </details>
-      <details>
-        <summary>Optional chaining e nullish</summary>
-        <p><code>?.</code> evita erros em valores que não existem. <code>??</code> só usa o valor por defeito se for <code>null</code> ou <code>undefined</code>.</p>
-        <pre><code>const info = dados.info?.trim() || "—";
-JSON.parse(texto) ?? [];</code></pre>
-      </details>
-      <details>
-        <summary>FormData e Object.fromEntries</summary>
-        <p>Ler todo o formulário de uma vez e transformar em objeto.</p>
-        <pre><code>const dados = Object.fromEntries(new FormData(form));</code></pre>
-      </details>
-      <details>
-        <summary>async / await</summary>
-        <p>Esperar por operações demoradas sem bloquear a página.</p>
-        <pre><code>await esperar(600);
-repo.add(aluno);</code></pre>
-      </details>
-      <details>
-        <summary>Métodos novos de arrays e objetos</summary>
-        <p><code>.at()</code>, <code>.toSorted()</code> (não altera o original) e <code>Object.groupBy()</code>.</p>
-        <pre><code>const ultimo = lista.at(-1);
-const porCurso = Object.groupBy(alunos, a => a.curso);</code></pre>
-      </details>
-      <details>
-        <summary>Classes com campos privados</summary>
-        <p>O <code>#</code> torna o campo acessível só dentro da classe.</p>
-        <pre><code>class Repositorio {
-  #chave;
-  constructor(chave) { this.#chave = chave; }
-}</code></pre>
-      </details>
-      <details>
-        <summary>APIs do navegador</summary>
-        <p>IDs únicos, datas em português e janelas de diálogo nativas.</p>
-        <pre><code>crypto.randomUUID();
-new Intl.DateTimeFormat("pt-AO");
-dialogo.showModal();</code></pre>
-      </details>
-    </aside>
   </div>
-
-  <footer>© Gideão Hernández</footer>
 
   <dialog id="confirmacao">
     <h2>Aluno inscrito</h2>
