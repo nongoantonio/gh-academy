@@ -1,0 +1,146 @@
+:root {
+  --preto: #000;
+  --branco: #fff;
+  --cinza: #595959;
+  --azul: #1f3dff;
+  --erro: #c4001a;
+  --borda: 2px solid var(--preto);
+  --raio: 4px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Archivo", system-ui, sans-serif;
+  color: var(--preto);
+  background: var(--branco);
+  line-height: 1.5;
+}
+
+h1, h2 { font-weight: 800; line-height: 1.1; margin: 0; }
+
+.topo {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 6px solid var(--preto);
+}
+.topo img { width: 140px; height: 140px; object-fit: contain; }
+.topo h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -0.02em; }
+.topo p { margin: 8px 0 0; color: var(--cinza); max-width: 44ch; }
+
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px;
+  align-items: start;
+}
+
+/* Formulário */
+form#form { display: grid; gap: 4px; }
+.campo { display: grid; gap: 6px; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+label { font-weight: 600; margin-top: 12px; }
+.opcional { font-weight: 400; color: var(--cinza); }
+
+input, select, textarea {
+  font: inherit;
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--branco);
+  border: var(--borda);
+  border-radius: var(--raio);
+}
+textarea { resize: vertical; }
+
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+[aria-invalid="true"] { border-color: var(--erro); }
+.erro { margin: 0; min-height: 1.25em; color: var(--erro); font-size: 0.9rem; }
+.contador { margin: 0; text-align: right; font-size: 0.85rem; color: var(--cinza); }
+
+button {
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 14px 24px;
+  color: var(--branco);
+  background: var(--preto);
+  border: var(--borda);
+  border-radius: var(--raio);
+  transition: background 0.15s;
+}
+button:hover { background: var(--azul); border-color: var(--azul); }
+button:disabled { opacity: 0.6; cursor: progress; }
+#enviar { margin-top: 12px; width: 100%; font-size: 1.1rem; }
+
+/* Lista de alunos */
+.alunos { margin-top: 56px; }
+.alunos h2 { font-size: 1.6rem; margin-bottom: 16px; }
+.resumo { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.resumo li { border: var(--borda); border-radius: 999px; padding: 4px 14px; font-size: 0.9rem; }
+.lista { list-style: none; padding: 0; margin: 0; }
+.lista li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--preto);
+}
+.lista li:last-child { border-bottom: 1px solid var(--preto); }
+.lista strong { display: block; }
+.lista small { color: var(--cinza); }
+.lista button { padding: 6px 12px; font-size: 0.85rem; color: var(--preto); background: var(--branco); align-self: center; }
+.lista button:hover { color: var(--branco); background: var(--erro); border-color: var(--erro); }
+.vazio { color: var(--cinza); border: 0 !important; }
+
+/* Conceitos */
+aside { position: sticky; top: 24px; }
+aside h2 { font-size: 1.5rem; }
+.intro { color: var(--cinza); margin: 8px 0 20px; }
+details { border-top: var(--borda); padding: 12px 0; }
+details:last-of-type { border-bottom: var(--borda); }
+summary { font-weight: 600; cursor: pointer; }
+details p { margin: 8px 0; }
+pre {
+  margin: 8px 0 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  background: var(--preto);
+  color: var(--branco);
+  border-radius: var(--raio);
+  font-size: 0.85rem;
+}
+code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.9em; }
+
+footer { max-width: 1180px; margin: 0 auto; padding: 24px; color: var(--cinza); border-top: 1px solid var(--preto); }
+
+/* Diálogo */
+dialog { border: var(--borda); border-radius: var(--raio); padding: 28px; max-width: 420px; }
+dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+dialog h2 { font-size: 1.5rem; margin-bottom: 8px; }
+dialog form { margin-top: 20px; }
+
+@media (max-width: 820px) {
+  .layout { grid-template-columns: 1fr; gap: 40px; }
+  aside { position: static; }
+  .topo { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 480px) {
+  .duas { grid-template-columns: 1fr; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
