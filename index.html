@@ -32,13 +32,17 @@
 
   <header class="cabecalho">
     <a href="#inicio" class="logo-topo"><img src="assets/logo-site.png" alt="Gideão Hernández" height="52"></a>
-    <nav aria-label="Principal">
-      <a href="#inicio" class="ativo"><svg class="ic"><use href="#i-home"/></svg>Início</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#tecnologias">Tecnologias</a>
-      <a href="#contato">Contato</a>
+    <nav id="menu" aria-label="Principal">
+      <a href="#inicio" class="ativo" style="--i:0"><svg class="ic"><use href="#i-home"/></svg>Início</a>
+      <a href="#sobre" style="--i:1">Sobre</a>
+      <a href="#tecnologias" style="--i:2">Tecnologias</a>
+      <a href="#contato" style="--i:3">Contato</a>
+      <a href="#tecnologias" class="so-movel" style="--i:4"><svg class="ic"><use href="#i-code"/></svg>Projeto de Estudo</a>
     </nav>
     <a href="#tecnologias" class="botao-escuro"><svg class="ic"><use href="#i-code"/></svg>Projeto de Estudo</a>
+    <button type="button" class="hamburguer" id="hamburguer" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
   </header>
 
   <main>

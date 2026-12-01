@@ -1,5 +1,6 @@
 import { Repositorio } from "./js/store.js";
 import { validar, regras } from "./js/validators.js";
+import { iniciarMenu } from "./js/menu.js";
 
 const repo = new Repositorio("gh-academy:alunos");
 
@@ -124,3 +125,4 @@ lista.addEventListener("click", ({ target }) => {
 });
 
 render();
+iniciarMenu();
