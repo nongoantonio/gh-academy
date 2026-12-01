@@ -10,9 +10,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="js/menu.js" defer></script>
+  <script src="js/efeitos.js" defer></script>
   <script type="module" src="script.js"></script>
 </head>
 <body>
+  <div id="progresso" aria-hidden="true"></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
@@ -57,6 +59,7 @@
           <li><span class="selo"><svg class="ic"><use href="#i-check"/></svg></span>Interface Responsiva</li>
           <li><span class="selo"><svg class="ic"><use href="#i-shield"/></svg></span>Dados Locais<br>(com localStorage)</li>
         </ul>
+        <p class="rotativo">Aprende <strong id="palavra">JavaScript</strong></p>
         <p class="lema">Aprender. Desenvolver. Inovar.</p>
       </div>
 
@@ -141,8 +144,21 @@
     </div>
 
     <section class="secao" id="sobre">
-      <h2>Sobre o projeto</h2>
-      <p>Este formulário é um projeto de estudo da Gideão Hernández. Cada parte dele foi escrita para ensinar um conceito de JavaScript moderno: do código dividido em módulos até à gravação dos dados no navegador.</p>
+      <h2>Sobre a Gideão Hernández</h2>
+      <p>Uma marca de formação em tecnologia e design. Este formulário é um projeto de estudo: cada parte dele foi escrita para ensinar um conceito de JavaScript moderno.</p>
+
+      <div class="missao">
+        <article><span class="selo"><svg class="ic"><use href="#i-bolt"/></svg></span><h3>Missão</h3><p>Ensinar tecnologia e design de forma prática, para que cada aluno aprenda fazendo e construa projetos reais.</p></article>
+        <article><span class="selo"><svg class="ic"><use href="#i-cap"/></svg></span><h3>Visão</h3><p>Ser referência em formação criativa e tecnológica, formando pessoas capazes de inovar e transformar o futuro.</p></article>
+        <article><span class="selo"><svg class="ic"><use href="#i-heart"/></svg></span><h3>Valores</h3><p>Aprender com curiosidade, desenvolver com rigor e inovar com responsabilidade, sempre com ética e respeito.</p></article>
+      </div>
+
+      <ul class="numeros">
+        <li><strong data-conta="js">0</strong><span>conceitos de JavaScript</span></li>
+        <li><strong data-conta="total">0</strong><span>tecnologias e ferramentas</span></li>
+        <li><strong data-conta="cursos">0</strong><span>cursos disponíveis</span></li>
+        <li><strong data-alvo="100" data-sufixo="%">0</strong><span>dados guardados no teu navegador</span></li>
+      </ul>
 
       <h3 id="titulo-alunos">Alunos inscritos</h3>
       <ul id="resumo" class="resumo"></ul>
@@ -150,41 +166,78 @@
     </section>
 
     <section class="secao" id="tecnologias">
-      <h2>JavaScript moderno neste projeto</h2>
-      <p>Cada conceito é usado de verdade no código. Abre o <code>script.js</code> e procura por ele.</p>
+      <h2>Tecnologias que vais aprender</h2>
+      <p>Cada conceito é usado de verdade no código. Filtra por área e abre o <code>script.js</code> para o ver em ação.</p>
+      <div class="filtros" role="group" aria-label="Filtrar tecnologias">
+        <button type="button" class="ativo" data-filtro="todos" aria-pressed="true">Todas</button>
+        <button type="button" data-filtro="js" aria-pressed="false">JavaScript</button>
+        <button type="button" data-filtro="web" aria-pressed="false">Web</button>
+        <button type="button" data-filtro="ferramentas" aria-pressed="false">Ferramentas</button>
+      </div>
       <div class="grelha">
-        <article><h3>Módulos ES</h3><p>Dividir o código em ficheiros que exportam e importam funções.</p>
-          <pre><code>import { validar } from "./js/validators.js";</code></pre></article>
-        <article><h3>Desestruturação, rest e spread</h3><p>Tirar valores de objetos e juntar objetos sem os alterar.</p>
-          <pre><code>const { nome, ...resto } = dados;
+        <article data-cat="js"><span class="etiqueta">JavaScript</span><h3>Módulos ES</h3><p>Dividir o código em ficheiros que exportam e importam funções.</p><pre><code>import { validar } from &quot;./js/validators.js&quot;;</code></pre></article>
+        <article data-cat="js"><span class="etiqueta">JavaScript</span><h3>Desestruturação, rest e spread</h3><p>Tirar valores de objetos e juntar objetos sem os alterar.</p><pre><code>const { nome, ...resto } = dados;
 const aluno = { id, ...resto };</code></pre></article>
-        <article><h3>Optional chaining e nullish</h3><p><code>?.</code> evita erros em valores inexistentes. <code>??</code> só usa o valor por defeito se for <code>null</code> ou <code>undefined</code>.</p>
-          <pre><code>dados.info?.trim() || "—";
+        <article data-cat="js"><span class="etiqueta">JavaScript</span><h3>Optional chaining e nullish</h3><p>?. evita erros em valores inexistentes. ?? só usa o valor por defeito se for null ou undefined.</p><pre><code>dados.info?.trim() || &quot;—&quot;;
 JSON.parse(texto) ?? [];</code></pre></article>
-        <article><h3>FormData e Object.fromEntries</h3><p>Ler todo o formulário de uma vez e transformar em objeto.</p>
-          <pre><code>Object.fromEntries(new FormData(form));</code></pre></article>
-        <article><h3>async / await</h3><p>Esperar por operações demoradas sem bloquear a página.</p>
-          <pre><code>await esperar(600);
+        <article data-cat="js"><span class="etiqueta">JavaScript</span><h3>FormData e Object.fromEntries</h3><p>Ler todo o formulário de uma vez e transformar em objeto.</p><pre><code>Object.fromEntries(new FormData(form));</code></pre></article>
+        <article data-cat="js"><span class="etiqueta">JavaScript</span><h3>async / await</h3><p>Esperar por operações demoradas sem bloquear a página.</p><pre><code>await esperar(600);
 repo.add(aluno);</code></pre></article>
-        <article><h3>Arrays e objetos modernos</h3><p><code>.at()</code>, <code>.toSorted()</code> (não altera o original) e <code>Object.groupBy()</code>.</p>
-          <pre><code>lista.at(-1);
-Object.groupBy(alunos, a => a.curso);</code></pre></article>
-        <article><h3>Classes com campos privados</h3><p>O <code>#</code> torna o campo acessível só dentro da classe.</p>
-          <pre><code>class Repositorio {
+        <article data-cat="js"><span class="etiqueta">JavaScript</span><h3>Arrays e objetos modernos</h3><p>.at(), .toSorted() e Object.groupBy(), com alternativa para navegadores antigos.</p><pre><code>lista.at(-1);
+Object.groupBy(alunos, a =&gt; a.curso);</code></pre></article>
+        <article data-cat="js"><span class="etiqueta">JavaScript</span><h3>Classes com campos privados</h3><p>O # torna o campo acessível só dentro da classe.</p><pre><code>class Repositorio {
   #chave;
 }</code></pre></article>
-        <article><h3>APIs do navegador</h3><p>IDs únicos, datas em português e janelas de diálogo nativas.</p>
-          <pre><code>crypto.randomUUID();
-new Intl.DateTimeFormat("pt-AO");
+        <article data-cat="js"><span class="etiqueta">JavaScript</span><h3>Fetch API</h3><p>Pedir dados a um servidor e usar a resposta em JSON.</p><pre><code>const r = await fetch(url);
+const dados = await r.json();</code></pre></article>
+        <article data-cat="js"><span class="etiqueta">JavaScript</span><h3>IntersectionObserver</h3><p>Reagir quando um elemento entra no ecrã. Faz as animações deste site.</p><pre><code>new IntersectionObserver(cb, { threshold: 0.2 });</code></pre></article>
+        <article data-cat="js"><span class="etiqueta">JavaScript</span><h3>APIs do navegador</h3><p>IDs únicos, datas em português, área de transferência e diálogos nativos.</p><pre><code>crypto.randomUUID();
+navigator.clipboard.writeText(texto);
 dialogo.showModal();</code></pre></article>
+        <article data-cat="web"><span class="etiqueta">Web</span><h3>HTML semântico e ARIA</h3><p>Usar as tags certas e atributos que ajudam leitores de ecrã.</p><pre><code>&lt;nav aria-label=&quot;Principal&quot;&gt;
+&lt;button aria-expanded=&quot;false&quot;&gt;</code></pre></article>
+        <article data-cat="web"><span class="etiqueta">Web</span><h3>CSS Grid e Flexbox</h3><p>Organizar a página em linhas e colunas que se adaptam ao ecrã.</p><pre><code>.heroi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}</code></pre></article>
+        <article data-cat="web"><span class="etiqueta">Web</span><h3>Variáveis CSS</h3><p>Guardar cores num só sítio e mudar o tema inteiro de uma vez.</p><pre><code>:root { --azul: #1646d6; }
+a { color: var(--azul); }</code></pre></article>
+        <article data-cat="web"><span class="etiqueta">Web</span><h3>Design responsivo</h3><p>Mudar o layout conforme a largura do ecrã.</p><pre><code>@media (max-width: 820px) {
+  nav { display: none; }
+}</code></pre></article>
+        <article data-cat="ferramentas"><span class="etiqueta">Ferramentas</span><h3>Git e GitHub</h3><p>Guardar o histórico do projeto e partilhá-lo online.</p><pre><code>git add .
+git commit -m &quot;Nova versão&quot;
+git push</code></pre></article>
+        <article data-cat="ferramentas"><span class="etiqueta">Ferramentas</span><h3>GitHub Pages</h3><p>Publicar o site de graça a partir do repositório.</p><pre><code>Settings → Pages → Branch: main</code></pre></article>
       </div>
     </section>
   </main>
 
   <footer id="contato">
-    <img src="assets/logo-site.png" alt="Gideão Hernández" height="44">
-    <p>© Gideão Hernández. Projeto de estudo.</p>
+    <div class="cta-rodape">
+      <h2>Pronto para começar a aprender?</h2>
+      <a href="#inicio" class="botao-claro"><svg class="ic"><use href="#i-send"/></svg>Inscrever agora</a>
+    </div>
+    <div class="rodape-grelha">
+      <div class="col">
+        <span class="selo-logo"><img src="assets/logo-site.png" alt="Gideão Hernández" height="44"></span>
+        <p class="lema-rodape">Aprender. Desenvolver. Inovar.</p>
+        <p>Formação em tecnologia e design, feita para quem quer construir o futuro.</p>
+      </div>
+      <div class="col"><h3>Navegação</h3>
+        <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#tecnologias">Tecnologias</a></div>
+      <div class="col"><h3>Cursos</h3>
+        <span>Desenvolvimento Web</span><span>Design Gráfico</span><span>Marketing Digital</span><span>Fotografia</span></div>
+      <div class="col"><h3>Feito com</h3>
+        <span>HTML5 e CSS3</span><span>JavaScript (ES2022+)</span><span>Git e GitHub Pages</span></div>
+    </div>
+    <div class="rodape-base">
+      <p>© <span id="ano">2026</span> Gideão Hernández. Projeto de estudo.</p>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
   </footer>
+
+  <button type="button" id="topo" class="topo-btn" aria-label="Voltar ao topo">↑</button>
 
   <dialog id="confirmacao">
     <h2>Aluno inscrito</h2>
