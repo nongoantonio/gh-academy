@@ -1,6 +1,5 @@
 import { Repositorio } from "./js/store.js";
 import { validar, regras } from "./js/validators.js";
-import { iniciarMenu } from "./js/menu.js";
 
 const repo = new Repositorio("gh-academy:alunos");
 
@@ -11,6 +10,14 @@ const rotuloBotao = botao.innerHTML; // guarda o ícone e o texto originais
 const dialogo = $("#confirmacao");
 const lista = $("#lista");
 const resumo = $("#resumo");
+
+// Usa os métodos modernos quando existem; senão, uma alternativa para navegadores mais antigos
+const agruparPor = (itens, chave) =>
+  Object.groupBy?.(itens, chave) ??
+  itens.reduce((grupos, item) => ((grupos[chave(item)] ??= []).push(item), grupos), {});
+
+const maisRecentes = (a, b) => b.criadoEm.localeCompare(a.criadoEm);
+const ordenar = (itens) => itens.toSorted?.(maisRecentes) ?? [...itens].sort(maisRecentes);
 
 const esperar = (ms) => new Promise((resolver) => setTimeout(resolver, ms));
 
@@ -34,7 +41,7 @@ function render() {
   const alunos = repo.todos;
 
   // Object.groupBy agrupa por curso: { "Fotografia": [...], ... }
-  const porCurso = Object.groupBy(alunos, ({ curso }) => curso);
+  const porCurso = agruparPor(alunos, ({ curso }) => curso);
   resumo.innerHTML = Object.entries(porCurso)
     .map(([curso, grupo]) => `<li>${escapar(curso)}: <strong>${grupo.length}</strong></li>`)
     .join("");
@@ -45,8 +52,7 @@ function render() {
   }
 
   // toSorted não altera o array original
-  lista.innerHTML = alunos
-    .toSorted((a, b) => b.criadoEm.localeCompare(a.criadoEm))
+  lista.innerHTML = ordenar(alunos)
     .map(({ id, nome, curso, telefone, criadoEm }) => `
       <li>
         <div>
@@ -125,4 +131,3 @@ lista.addEventListener("click", ({ target }) => {
 });
 
 render();
-iniciarMenu();
