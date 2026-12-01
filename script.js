@@ -6,6 +6,7 @@ const repo = new Repositorio("gh-academy:alunos");
 const $ = (seletor) => document.querySelector(seletor);
 const form = $("#form");
 const botao = $("#enviar");
+const rotuloBotao = botao.innerHTML; // guarda o ícone e o texto originais
 const dialogo = $("#confirmacao");
 const lista = $("#lista");
 const resumo = $("#resumo");
@@ -110,7 +111,7 @@ form.addEventListener("submit", async (evento) => {
     $("#contador").textContent = "0/200";
   } finally {
     botao.disabled = false;
-    botao.textContent = "Inscrever aluno";
+    botao.innerHTML = rotuloBotao;
   }
 });
 

@@ -6,7 +6,8 @@ export const regras = {
   email: (v) =>
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Escreve um email válido, como nome@exemplo.com.",
   curso: (v) => (v ? "" : "Escolhe um curso."),
-  genero: (v) => (v ? "" : "Escolhe uma opção."),
+  nascimento: (v) =>
+    v && new Date(v) < new Date() ? "" : "Indica uma data de nascimento válida.",
   telefone: (v) =>
     /^9\d{8}$/.test(v.replaceAll(" ", "")) ? "" : "Usa 9 dígitos a começar por 9, ex.: 923 456 789.",
 };
